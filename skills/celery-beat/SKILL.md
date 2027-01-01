@@ -11,6 +11,16 @@ metadata:
 
 Production Celery Beat distributed scheduling covering UTC crontab hygiene, single-scheduler deployment invariants, dispatch `expires` caps, `acks_late` reliability, and idempotent overlap locks.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-celery-beat.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json || node "$HOME/.agents/skills/celery-beat/scripts/check-celery-beat.mjs" --json || node "%USERPROFILE%/.agents/skills/celery-beat/scripts/check-celery-beat.mjs" --json || node .claude/skills/celery-beat/scripts/check-celery-beat.mjs --json || node .cursor/skills/celery-beat/scripts/check-celery-beat.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/celery-beat/scripts/check-celery-beat.mjs`, `.claude/skills/celery-beat/scripts/check-celery-beat.mjs`, `.cursor/skills/celery-beat/scripts/check-celery-beat.mjs` and global `-g` installs at `~/.agents/skills/celery-beat/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Hardening periodic worker tasks with `acks_late=True`, `reject_on_worker_lost=True`, and `soft_time_limit`/`time_limit`
 - Isolating periodic maintenance tasks onto dedicated Celery queues via `task_routes` so user-facing queues stay fast
 - Preventing overlapping long-running periodic tasks using bounded Redis/advisory execution locks and idempotent checkpoints
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-celery-beat.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json || node .claude/skills/celery-beat/scripts/check-celery-beat.mjs --json || node .cursor/skills/celery-beat/scripts/check-celery-beat.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/celery-beat/scripts/check-celery-beat.mjs`, `.claude/skills/celery-beat/scripts/check-celery-beat.mjs`, or `.cursor/skills/celery-beat/scripts/check-celery-beat.mjs`.)*
 
 ## Architecture & Implementation Rules
 

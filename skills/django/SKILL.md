@@ -11,6 +11,16 @@ metadata:
 
 Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-django.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/django/scripts/check-django.mjs --json || node "$HOME/.agents/skills/django/scripts/check-django.mjs" --json || node "%USERPROFILE%/.agents/skills/django/scripts/check-django.mjs" --json || node .claude/skills/django/scripts/check-django.mjs --json || node .cursor/skills/django/scripts/check-django.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/django/scripts/check-django.mjs`, `.claude/skills/django/scripts/check-django.mjs`, `.cursor/skills/django/scripts/check-django.mjs` and global `-g` installs at `~/.agents/skills/django/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Authoring zero-downtime Django schema migrations using expand-and-contract phases and `AddIndexConcurrently`
 - Structuring Django business logic inside explicit service modules instead of bloated fat views or opaque model `post_save` signals
 - Enforcing database-level `UniqueConstraint` and `CheckConstraint` invariants alongside `IntegrityError` handling
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-django.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/django/scripts/check-django.mjs --json || node .claude/skills/django/scripts/check-django.mjs --json || node .cursor/skills/django/scripts/check-django.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/django/scripts/check-django.mjs`, `.claude/skills/django/scripts/check-django.mjs`, or `.cursor/skills/django/scripts/check-django.mjs`.)*
 
 ## Architecture & Implementation Rules
 
