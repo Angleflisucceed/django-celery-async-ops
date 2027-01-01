@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Angleflisucceed/django-celery-async-ops (edition 519a9d7776ff)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "python";
 const SKILL_TITLE = "Python";

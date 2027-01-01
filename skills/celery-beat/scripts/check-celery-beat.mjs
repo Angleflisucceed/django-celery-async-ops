@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Angleflisucceed/django-celery-async-ops (edition a0a6df0a871f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "celery-beat";
 const SKILL_TITLE = "Celery Beat";
