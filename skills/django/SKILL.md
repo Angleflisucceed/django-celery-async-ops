@@ -4,7 +4,7 @@ description: "Production Django 5.1 backend architecture covering N+1-free Query
 license: MIT
 metadata:
   category: "Python Web Frameworks"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Django

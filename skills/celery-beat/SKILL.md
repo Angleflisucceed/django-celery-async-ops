@@ -4,7 +4,7 @@ description: "Production Celery Beat distributed scheduling covering UTC crontab
 license: MIT
 metadata:
   category: "Distributed Background Job Scheduling"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Celery Beat
