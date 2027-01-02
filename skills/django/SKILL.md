@@ -1,6 +1,6 @@
 ---
 name: django
-description: "Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations."
+description: "Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations. Includes bundled read-only workspace baseline inspector (`node .agents/skills/django/scripts/check-django.mjs --json`)."
 license: MIT
 metadata:
   category: "Python Web Frameworks"
@@ -11,7 +11,7 @@ metadata:
 
 Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Angleflisucceed/django-celery-async-ops@django -y && node .agents/skills/django/scripts/check-django.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/django/scripts/check-django.mjs`, `.cursor/skills/django/scripts/check-django.mjs`, or `.claude/skills/django/scripts/check-django.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/django/scripts/check-django.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/django/scripts/check-django.mjs --json` (or `node .cursor/skills/django/scripts/check-django.mjs --json` / `node .claude/skills/django/scripts/check-django.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/django/scripts/check-django.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
