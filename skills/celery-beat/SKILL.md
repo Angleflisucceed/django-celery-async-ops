@@ -1,6 +1,6 @@
 ---
 name: celery-beat
-description: "Production Celery Beat distributed scheduling covering UTC crontab hygiene, single-scheduler deployment invariants, dispatch `expires` caps, `acks_late` reliability, and idempotent overlap locks."
+description: "Production Celery Beat distributed scheduling covering UTC crontab hygiene, single-scheduler deployment invariants, dispatch `expires` caps, `acks_late` reliability, and idempotent overlap locks (run `node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Distributed Background Job Scheduling"

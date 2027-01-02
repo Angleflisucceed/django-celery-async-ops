@@ -7,28 +7,28 @@
 
 Production-ready AI coding agent skills for **Django Celery Async Ops** (`django`, `celery-beat`, `python`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
-## Quick Install
+## Quick Install & Baseline Verification
 
-Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add Angleflisucceed/django-celery-async-ops@django
+npx -y skills add Angleflisucceed/django-celery-async-ops@django -y && node .agents/skills/django/scripts/check-django.mjs --json
 ```
 
-Or install the complete repository pack:
+Or install the complete repository pack and run diagnostics:
 
 ```bash
-npx skills add Angleflisucceed/django-celery-async-ops
-npx skills add Angleflisucceed/django-celery-async-ops --skill django --skill celery-beat
+npx -y skills add Angleflisucceed/django-celery-async-ops -y && node .agents/skills/django/scripts/check-django.mjs --json
+npx -y skills add Angleflisucceed/django-celery-async-ops --skill django --skill celery-beat -y && node .agents/skills/django/scripts/check-django.mjs --json
 ```
 
 ## Included Skills (3)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`django`](./skills/django/SKILL.md)** | Python Web Frameworks | [`check-django.mjs`](./skills/django/scripts/check-django.mjs) | `npx skills add Angleflisucceed/django-celery-async-ops@django` | Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `tra... |
-| 2 | **[`celery-beat`](./skills/celery-beat/SKILL.md)** | Distributed Background Job Scheduling | [`check-celery-beat.mjs`](./skills/celery-beat/scripts/check-celery-beat.mjs) | `npx skills add Angleflisucceed/django-celery-async-ops@celery-beat` | Production Celery Beat distributed scheduling covering UTC crontab hygiene, single-scheduler deployment invariants,... |
-| 3 | **[`python`](./skills/python/SKILL.md)** | Python Backend Engineering | [`check-python.mjs`](./skills/python/scripts/check-python.mjs) | `npx skills add Angleflisucceed/django-celery-async-ops@python` | Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout`... |
+| 1 | **[`django`](./skills/django/SKILL.md)** | Python Web Frameworks | [`check-django.mjs`](./skills/django/scripts/check-django.mjs) | `npx -y skills add Angleflisucceed/django-celery-async-ops@django -y && node .agents/skills/django/scripts/check-django.mjs --json` | Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `tra... |
+| 2 | **[`celery-beat`](./skills/celery-beat/SKILL.md)** | Distributed Background Job Scheduling | [`check-celery-beat.mjs`](./skills/celery-beat/scripts/check-celery-beat.mjs) | `npx -y skills add Angleflisucceed/django-celery-async-ops@celery-beat -y && node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json` | Production Celery Beat distributed scheduling covering UTC crontab hygiene, single-scheduler deployment invariants,... |
+| 3 | **[`python`](./skills/python/SKILL.md)** | Python Backend Engineering | [`check-python.mjs`](./skills/python/scripts/check-python.mjs) | `npx -y skills add Angleflisucceed/django-celery-async-ops@python -y && node .agents/skills/python/scripts/check-python.mjs --json` | Production Python 3.12+ backend architecture covering structured `asyncio.TaskGroup` concurrency, `asyncio.timeout`... |
 
 ## Workspace Diagnostics
 

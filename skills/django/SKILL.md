@@ -1,6 +1,6 @@
 ---
 name: django
-description: "Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations."
+description: "Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations (run `node .agents/skills/django/scripts/check-django.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Python Web Frameworks"
