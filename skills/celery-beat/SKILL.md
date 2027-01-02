@@ -45,7 +45,7 @@ Apply this skill when working on tasks involving:
 - Route periodic batch jobs to a dedicated `scheduled` queue via `task_routes` so slow hourly sweeps never starve interactive low-latency worker queues.
 
 ### 2. Idempotent Task Design, Overlap Locks & Worker Time Limits
-- Make every periodic task idempotent and guard overlapping runs with an atomic bounded TTL lock (`SET key tokens NX EX ttl`) released only if the holder's tokens still matches.
+- Make every periodic task idempotent and guard overlapping runs with an atomic bounded TTL lock (`SET key token NX EX ttl`) released only if the holder's token still matches.
 - Configure `task_acks_late = True`, `task_reject_on_worker_lost = True`, and `worker_prefetch_multiplier = 1` so OOM-killed workers redeliver uncompleted idempotent tasks safely.
 - Set explicit `soft_time_limit` and hard `time_limit` bounds on every task, catching `SoftTimeLimitExceeded` to checkpoint progress and flush metrics cleanly.
 - Bound retry storms with `autoretry_for`, `retry_backoff=True`, `retry_jitter=True`, and an explicit `max_retries` ceiling rather than infinite retries.
@@ -63,8 +63,8 @@ from celery import Celery
 from celery.exceptions import SoftTimeLimitExceeded
 from celery.schedules import crontab
 
-BROKER_URL = env_mapping.get("CELERY_BROKER_URL", "redis://redis-broker:6379/0")
-RESULT_BACKEND = env_mapping.get("CELERY_RESULT_BACKEND", "redis://redis-broker:6379/1")
+BROKER_URL = os.environ.get("CELERY_BROKER_URL", "redis://redis-broker:6379/0")
+RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", "redis://redis-broker:6379/1")
 
 app = Celery("backend_scheduler", broker=BROKER_URL, backend=RESULT_BACKEND)
 app.conf.update(
