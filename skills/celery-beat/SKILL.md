@@ -120,27 +120,27 @@ def reconcile_hourly_ledger() -> dict[str, Any]:
 
 ## Celery Beat Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Celery Beat modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Celery Beat architectural gates (`utcJsonOnlyAndVisibilityTimeout`, `beatScheduleWithShorterExpiresAndDedicatedQueue`, `overlapLockAndSoftTimeLimitTask`, `noPickleSerializerInCeleryHygiene`) before modifying files:
+When implementing, refactoring, or auditing Celery Beat modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Celery Beat architectural gates (`utcJsonOnlyAndVisibilityTimeout`, `beatScheduleWithShorterExpiresAndDedicatedQueue`, `overlapLockAndSoftTimeLimitTask`, `noPickleSerializerInCeleryHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/celery-beat` or `.claude/skills/celery-beat`, run the corresponding `scripts/check-celery-beat.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/celery-beat`, `.claude/skills/celery-beat`, `.windsurf/skills/celery-beat`, or `skills/celery-beat`, replace `.agents/skills/celery-beat` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`celeryBeatPyprojectReady`, `targetFilesFound`, `utcJsonOnlyAndVisibilityTimeout`, `beatScheduleWithShorterExpiresAndDedicatedQueue`, `overlapLockAndSoftTimeLimitTask`, `noPickleSerializerInCeleryHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`celeryBeatPyprojectReady`, `targetFilesFound`, `utcJsonOnlyAndVisibilityTimeout`, `beatScheduleWithShorterExpiresAndDedicatedQueue`, `overlapLockAndSoftTimeLimitTask`, `noPickleSerializerInCeleryHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `celeryBeatPyprojectReady`, `targetFilesFound`, `utcJsonOnlyAndVisibilityTimeout`, `beatScheduleWithShorterExpiresAndDedicatedQueue`, `overlapLockAndSoftTimeLimitTask`, or `noPickleSerializerInCeleryHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Celery Beat manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect Celery app config (`timezone`, `beat_schedule`, `task_routes`, `visibility_timeout`) and deployment replica counts before modifying periodic jobs. Run `node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect Celery app config (`timezone`, `beat_schedule`, `task_routes`, `visibility_timeout`) and deployment replica counts before modifying periodic jobs.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
