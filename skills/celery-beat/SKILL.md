@@ -1,6 +1,6 @@
 ---
 name: celery-beat
-description: "Production Celery Beat distributed scheduling covering UTC crontab hygiene, single-scheduler deployment invariants, dispatch `expires` caps, `acks_late` reliability, and idempotent overlap locks (run `node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json` first to inspect workspace baseline)"
+description: "Production Celery Beat distributed scheduling covering UTC crontab hygiene, single-scheduler deployment invariants, dispatch `expires` caps, `acks_late` reliability, and idempotent overlap locks."
 license: MIT
 metadata:
   category: "Distributed Background Job Scheduling"
@@ -11,15 +11,19 @@ metadata:
 
 Production Celery Beat distributed scheduling covering UTC crontab hygiene, single-scheduler deployment invariants, dispatch `expires` caps, `acks_late` reliability, and idempotent overlap locks.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-celery-beat.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Angleflisucceed/django-celery-async-ops@celery-beat -y && node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/celery-beat/scripts/check-celery-beat.mjs`, `.cursor/skills/celery-beat/scripts/check-celery-beat.mjs`, or `.claude/skills/celery-beat/scripts/check-celery-beat.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/celery-beat/scripts/check-celery-beat.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/celery-beat/scripts/check-celery-beat.mjs --json` or `node .cursor/skills/celery-beat/scripts/check-celery-beat.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-celery-beat.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

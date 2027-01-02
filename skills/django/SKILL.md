@@ -1,6 +1,6 @@
 ---
 name: django
-description: "Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations (run `node .agents/skills/django/scripts/check-django.mjs --json` first to inspect workspace baseline)"
+description: "Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations."
 license: MIT
 metadata:
   category: "Python Web Frameworks"
@@ -11,15 +11,19 @@ metadata:
 
 Production Django 5.1 backend architecture covering N+1-free QuerySets, row-level `select_for_update` locking, `transaction.on_commit` side-effect safety, and zero-downtime migrations.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-django.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Angleflisucceed/django-celery-async-ops@django -y && node .agents/skills/django/scripts/check-django.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/django/scripts/check-django.mjs`, `.cursor/skills/django/scripts/check-django.mjs`, or `.claude/skills/django/scripts/check-django.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/django/scripts/check-django.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/django/scripts/check-django.mjs --json` or `node .cursor/skills/django/scripts/check-django.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-django.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
